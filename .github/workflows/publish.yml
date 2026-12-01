@@ -16,7 +16,7 @@ permissions:
 jobs:
   check_for_moratorium:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: pub-hk-ubuntu-22.04-small
     environment: change_management
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
   publish:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     needs: check_for_moratorium
-    runs-on: ubuntu-latest
+    runs-on: pub-hk-ubuntu-22.04-small
     environment: change_management
     permissions:
       id-token: write  # IMPORTANT: this permission is mandatory for Trusted Publishing
