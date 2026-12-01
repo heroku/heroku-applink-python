@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.3.0](https://github.com/heroku/heroku-applink-python/compare/v1.2.0...1.3.0) - 2026-12-01
+
+
+### Changes
+
+
+### Other
+
+* Test on Python 3.11–3.14, drop 3.10, build releases on 3.14 (#99) ([#99](https://github.com/heroku/heroku-applink-python/pull/99))
+
 # [1.2.0](https://github.com/heroku/heroku-applink-python/compare/v1.1.4...v1.2.0) - 2026-09-29
 
 
