@@ -3,5 +3,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # For full license text, see the LICENSE file in the repo root or https://opensource.org/licenses/BSD-3-Clause
 
-VERSION = "1.3.0"
+VERSION = "2.0.0"
 USER_AGENT = f"heroku-applink-python/{VERSION}"
