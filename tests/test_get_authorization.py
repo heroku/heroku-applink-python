@@ -216,6 +216,34 @@ def test_times_out_while_reading_a_slow_body(
         get_authorization_with(env, no_retries, "x")
 
 
+def truncated_body(request: BaseHTTPRequestHandler) -> None:
+    data = VALID_BODY.encode()
+    request.send_response(200)
+    request.send_header("Content-Length", str(len(data)))
+    request.end_headers()
+    request.wfile.write(data[: len(data) // 2])
+    request.close_connection = True
+
+
+def test_retries_truncated_bodies(
+    server: TlsServer, settings: HttpSettings, env: dict[str, str]
+) -> None:
+    server.respond(truncated_body, respond_with(200, VALID_BODY))
+    get_authorization_with(env, settings, "x")
+    assert len(server.requests) == 2
+
+
+def test_reports_truncated_bodies_as_transport_errors(
+    server: TlsServer, settings: HttpSettings, env: dict[str, str]
+) -> None:
+    server.respond(truncated_body)
+    with pytest.raises(TransportError) as info:
+        get_authorization_with(env, settings, "x")
+    assert len(server.requests) == 4
+    assert info.value.__cause__ is None
+    assert info.value.__context__ is None
+
+
 def test_connection_failures(settings: HttpSettings, env: dict[str, str]) -> None:
     with pytest.raises(TransportError) as info:
         get_authorization_with(

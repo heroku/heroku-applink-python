@@ -99,6 +99,15 @@ def _get(
             chunks.append(chunk)
             length += len(chunk)
         body = b"".join(chunks)
+        # read1() returns an empty chunk instead of raising when the connection
+        # closes before the end of a Content-Length body. Raised without a
+        # cause, because http.client.IncompleteRead would hold the partial body,
+        # which can contain the access token.
+        if length <= MAX_BODY_BYTES and response.length:
+            raise TransportError(
+                "The request to the AppLink API failed: "
+                "the connection closed before the response body was complete."
+            )
         return HttpResponse(
             status=response.status,
             body=body[:MAX_BODY_BYTES],
