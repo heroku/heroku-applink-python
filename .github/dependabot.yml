@@ -1,10 +1,55 @@
 version: 2
 updates:
-  - package-ecosystem: "pip"
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "cron"
-      cronjob: "0 11 * * MON,WED"
+      interval: "monthly"
     labels:
-      - "edit-on-call"
+      - "skip changelog"
       - "dependencies"
+    groups:
+      github-actions:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      # The SDK has no runtime dependencies, so these updates only touch development tooling.
+      - "skip changelog"
+      - "dependencies"
+    groups:
+      python:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Dependabot only reads this file from the default branch, so the 1.x maintenance branch is configured here too.
+  - package-ecosystem: "github-actions"
+    target-branch: "v1"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+    groups:
+      github-actions:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "pip"
+    target-branch: "v1"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+    groups:
+      python:
+        update-types:
+          - "minor"
+          - "patch"
