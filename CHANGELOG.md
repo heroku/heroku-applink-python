@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-14
+
 ### Changed
 
 - Implement version 2.0 of the SDK. This release replaces the previous API and isn't backwards compatible. To stay on 1.x, pin the dependency to `heroku-applink<2`.
@@ -171,7 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Features
 * initial release ([c5d593f](https://github.com/heroku/heroku-applink-python/commit/c5d593fa3c0f37607239e3ded7c2c24d7354383c))
 
-[unreleased]: https://github.com/heroku/heroku-applink-python/compare/v1.3.0...HEAD
+[unreleased]: https://github.com/heroku/heroku-applink-python/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/heroku/heroku-applink-python/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/heroku/heroku-applink-python/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/heroku/heroku-applink-python/compare/v1.1.4...v1.2.0
 [1.1.4]: https://github.com/heroku/heroku-applink-python/compare/v1.0.0...1.1.4
