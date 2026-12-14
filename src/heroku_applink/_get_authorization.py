@@ -40,6 +40,8 @@ def get_authorization(
 
     With another attachment::
 
+        import os
+
         # By name, reads HEROKU_APPLINK_PURPLE_API_URL and HEROKU_APPLINK_PURPLE_TOKEN
         context = get_authorization("<my-authorization>", attachment="HEROKU_APPLINK_PURPLE")
 

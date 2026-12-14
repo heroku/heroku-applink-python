@@ -58,6 +58,8 @@ result = salesforce.query("SELECT Id, Name FROM Account")
 To use another AppLink add-on attachment than the default `HEROKU_APPLINK`, pass its name, color, or API URL:
 
 ```python
+import os
+
 # By name, reads HEROKU_APPLINK_PURPLE_API_URL and HEROKU_APPLINK_PURPLE_TOKEN
 context = get_authorization("<my-authorization>", attachment="HEROKU_APPLINK_PURPLE")
 
